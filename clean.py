@@ -1,3 +1,11 @@
+### Self-Assessment Questions ###
+#1# drop feels the most ambiguous to me because its usage depends on whether the missing values are crucial to the dataset or not.
+### If the dataset is missing values in columns that are integral to the dataset, then it would be appropriate to remove those rows.
+#2# I believe that my reasoning for each cleaning decision can explain well to someone that doesn't know the dataset why I made those
+### decisions while cleaning my dataset.
+#3# Running describe() for the first time, I did not know that Pandas kept track of quartile percentages and mean, max, and min values
+### in the background while I cleaned and worked with my dataset.
+
 print(" ")
 print("----- Exercise 1: Inspect -----")
 import pandas as pd
