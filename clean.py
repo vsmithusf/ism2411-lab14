@@ -26,14 +26,19 @@ df.isnull().sum()
 df.info()
 
 print(" ")
-print("----- Exercise 4 -----")
-
-
+print("----- Exercise 4: Fix Types -----")
+df["order_date"] = pd.to_datetime(df["order_date"], errors="coerce")
+print(f"NaT dates: {df["order_date"].isnull().sum()}")
+df["unit_price"] = df["unit_price"].str.replace("$", "", regex=False).str.replace(",", "", regex=False).astype(float)
+df["quantity_sold"] = df["quantity_sold"].astype(int)
+df["revenue"] = (df["unit_price"] * df["quantity_sold"]).round(2)
+print(df.dtypes)
 
 print(" ")
-print("----- Exercise 5 -----")
-
-
+print("----- Exercise 5: Check Duplicates -----")
+print(f"Duplicate rows: {df.duplicated().sum()}")
+df = df.drop_duplicates()
+print("New shape:", df.shape)
 
 print(" ")
 print("----- Exercise 6 -----")
