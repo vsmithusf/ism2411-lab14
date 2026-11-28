@@ -17,7 +17,7 @@ print(df.columns)
 print(" ")
 print("----- Exercise 3: Handle Missing Values -----")
 print("Raw shape:", df.shape)
-df = df.dropna(subset=["order_id", "order_date", "region", "customer_id"])
+df = df.dropna(subset=["order_id", "order_date"])
 # Reason: rows cannot be missing these essential identifiers
 df["quantity_sold"] = df["quantity_sold"].fillna(df["quantity_sold"].mean())
 # Reason: missing values not crucial, filling with mean is acceptable
@@ -42,10 +42,17 @@ print("New shape:", df.shape)
 
 print(" ")
 print("----- Exercise 6 -----")
+print(df.describe())
 
-
+#1# The maximum value of the quantity_sold column is suspiciously high and unrealistic compared to the other data points. This leads me 
+### to believe that this value of 9999.0 may be a placeholder value and not a realistic data point in the dataset.
+#2# The minimum of the unit_price column is a large negative number, which should not be possible. This may have happened because the data
+### was incorrectly inputted, possibly through incorrect calculations.
+df = df[df["quantity_sold"] != 9999]
+# Reason: a quantity_sold value of 9999 is likely a placeholder and not a real data point, so it should not be included
 
 print(" ")
 print("----- Exercise 7 -----")
-
+df.to_csv("data/clean_sales.csv", index=False)
+print("\nSaved clean_sales.csv")
 
